@@ -152,9 +152,9 @@ footer {
   clip-path: inset(50%);
 }
 
-// Photo pages use the full width: drop the right column on desktop.
+// Pages use the full width: drop the right column on desktop.
 @media all and (min-width: 1200px) {
-  #quartz-body:has(article.gallery, article.home) {
+  #quartz-body:has(article.home, article.gallery, article.about) {
     & > .right.sidebar {
       display: none;
     }
@@ -162,6 +162,7 @@ footer {
     & > footer {
       grid-column: 2 / -1;
       min-width: 0;
+      margin-left: 0;
       margin-right: 2rem;
     }
   }
@@ -192,12 +193,6 @@ article .image-embed {
     width: 100%;
     height: auto;
   }
-}
-
-article.home .el-p:has(.image-embed) + .el-p p {
-  font-size: 1.35rem;
-  letter-spacing: -0.01em;
-  margin: 1.5rem 0 0;
 }
 
 // Work cards (Bases cards view).
@@ -251,7 +246,7 @@ article.about li a {
   }
 }
 
-// The opening line on About and Photo is a full-size heading, not a section label.
+// The opening line on each page is a full-size heading, not a section label.
 article h2[id^="scott-hoffmann"] {
   margin-top: 0;
   font-family: var(--headerFont);
@@ -263,8 +258,8 @@ article h2[id^="scott-hoffmann"] {
   color: var(--dark);
 }
 
-// Photo: a line between the heading and the first photo.
-article.gallery hr {
+// The line under the opening heading.
+article hr {
   margin: 1.5rem 0 0;
 }
 
