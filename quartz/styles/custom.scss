@@ -1,0 +1,194 @@
+@use "./variables.scss" as *;
+
+// Scott Hoffmann: hard edges, hairlines, photo first.
+
+// Square corners everywhere.
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+body {
+  font-feature-settings: "ss01";
+}
+
+// Labels and navigation furniture in mono.
+.page-title,
+.breadcrumb-container,
+.explorer,
+.toc,
+.backlinks,
+.graph > h3,
+.search,
+footer,
+.tags,
+.bases-card-label,
+.bases-view-header,
+.bases-toolbar {
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+.page-title {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  & a {
+    color: var(--dark);
+  }
+}
+
+.article-title {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+article {
+  & h2,
+  & h3 {
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+    border-top: 1px solid var(--lightgray);
+    padding-top: 0.9rem;
+    margin-top: 2.5rem;
+  }
+
+  & a.internal {
+    background: none;
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--gray);
+    text-underline-offset: 3px;
+  }
+
+  & img {
+    display: block;
+    margin: 0;
+  }
+}
+
+footer {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1rem;
+  opacity: 1;
+  color: var(--gray);
+  // The "Created with Quartz" line
+  & > p {
+    display: none;
+  }
+}
+
+// Photo pages use the full width: drop the right column on desktop.
+@media all and (min-width: 1200px) {
+  #quartz-body:has(article.gallery, article.home) {
+    & > .right.sidebar {
+      display: none;
+    }
+    & > .center,
+    & > footer {
+      grid-column: 2 / -1;
+      padding-right: 2rem;
+    }
+  }
+}
+
+// Gallery notes: every run of image embeds becomes a grid.
+// One wide frame, then a pair, repeating.
+article.gallery p:has(> .image-embed) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 1.5rem 0;
+
+  & > br {
+    display: none;
+  }
+
+  & > .image-embed {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  & > .image-embed:nth-of-type(3n + 1) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.39 / 1; // letterboxed lead frame
+  }
+
+  // A lone last photo fills its row instead of leaving a gap.
+  & > .image-embed:nth-of-type(3n + 2):last-of-type {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.39 / 1;
+  }
+}
+
+// Home: one letterboxed lead frame, then the work cards.
+article.home p:has(> .image-embed) img {
+  width: 100%;
+  aspect-ratio: 2.39 / 1;
+  object-fit: cover;
+}
+
+article.home .el-p:has(.image-embed) + .el-p p {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+  margin: 1.5rem 0 0;
+}
+
+// Work cards (Bases cards view).
+.bases-cards {
+  gap: 4px;
+}
+
+.bases-card {
+  border: 1px solid var(--lightgray);
+  background: none;
+  box-shadow: none;
+}
+
+.bases-card-title {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.bases-card-value {
+  color: var(--darkgray);
+}
+
+@media all and (max-width: 800px) {
+  article.gallery p:has(> .image-embed) {
+    grid-template-columns: 1fr;
+    & > .image-embed,
+    & > .image-embed:nth-of-type(3n + 1) {
+      aspect-ratio: auto;
+    }
+  }
+}
+
+.bases-cards {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.bases-view-meta {
+  display: none;
+}
+
+// Long credit lists run in columns.
+article ul:has(> li:nth-child(12)) {
+  columns: 2;
+  column-gap: 2rem;
+  padding-left: 1.2rem;
+}
