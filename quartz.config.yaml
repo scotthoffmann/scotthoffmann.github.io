@@ -157,16 +157,18 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      title: Pages
     layout:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10
   - source: "@quartz-community/search"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 20
@@ -174,7 +176,7 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 50
@@ -227,9 +229,10 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
+      message: Made with love in NYC. All images © Scott Hoffmann.
       links:
-        Instagram: https://instagram.com/scotthoffmann
         LinkedIn: https://linkedin.com/in/scotthoffmann
+        Instagram: https://instagram.com/scotthoffmann
     layout:
       position: footer
       priority: 50

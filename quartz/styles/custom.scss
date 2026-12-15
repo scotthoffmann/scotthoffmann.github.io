@@ -73,15 +73,52 @@ article {
   }
 }
 
+// Closing line on the left, social links on the right.
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
   border-top: 1px solid var(--lightgray);
   padding-top: 1rem;
   opacity: 1;
   color: var(--gray);
+
+  & > * {
+    margin: 0;
+  }
+
   // The "Created with Quartz" line
-  & > p {
+  & > p:first-of-type {
     display: none;
   }
+
+  & > ul {
+    margin-left: auto;
+  }
+}
+
+// Page names in capitals, with the current page marked in the sidebar.
+.article-title,
+.breadcrumb-container,
+.explorer-content a,
+article.home a.internal {
+  text-transform: uppercase;
+}
+
+.explorer .explorer-content ul li > a.active {
+  color: #4385be; // Flexoki blue-400, same as the favicon
+  font-weight: 600;
+}
+
+// The sidebar already names the page, so the photo page only keeps its title for screen readers.
+#quartz-body:has(article.gallery) .article-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 // Photo pages use the full width: drop the right column on desktop.
@@ -101,14 +138,20 @@ footer {
 
 // Photos: one column, full width, never cropped.
 article.gallery p:has(> .image-embed) {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin: 1.5rem 0;
+  margin: 2.5rem 0 0;
+}
 
-  & > br {
-    display: none;
-  }
+article.gallery p:not(:has(> .image-embed)) {
+  margin: 0.6rem 0 0;
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+// The footer has its own line, so the one after the page content is not needed.
+.center > hr {
+  display: none;
 }
 
 article .image-embed {
