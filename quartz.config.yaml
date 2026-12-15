@@ -226,7 +226,7 @@ plugins:
     layout:
       position: afterBody
       priority: 10
-  - source: "@quartz-community/footer"
+  - source: ./plugins/footer
     enabled: true
     options:
       message: all images © scott hoffmann
