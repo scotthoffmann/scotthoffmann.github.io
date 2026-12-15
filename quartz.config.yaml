@@ -229,7 +229,7 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
-      message: made with love in nyc - all images © scott hoffmann
+      message: all images © scott hoffmann
       links:
         linkedin: https://linkedin.com/in/scotthoffmann
         instagram: https://instagram.com/scotthoffmann
