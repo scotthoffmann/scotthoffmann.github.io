@@ -60,7 +60,7 @@ Fractal Fantasy (Sinjin Hawke & Zora Jones) / Avant Gardner (The Kings Hall) / B
 
 ![[scott-hoffmann-live-performance_12.webp|A crowd cheering shoulder to shoulder around a DJ at a house party]]
 
-DJ SWISHA / Half Moon (Boiler Room) / Brooklyn, NY
+DJ SWISHA / Half Moon x Boiler Room / Brooklyn, NY
 
 ![[scott-hoffmann-live-performance_13.webp|A DJ on a bright stage seen over the heads of a silhouetted crowd]]
 
