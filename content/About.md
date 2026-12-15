@@ -14,6 +14,6 @@ Scott Hoffmann is a creative technologist and photographer based in New York, NY
 
 ## Contact
 
-- Email: [contact@scotthoffmann.com](mailto:contact@scotthoffmann.com)
-- LinkedIn: [scotthoffmann](https://linkedin.com/in/scotthoffmann)
-- Instagram: [scotthoffmann](https://instagram.com/scotthoffmann)
+- email: [scott@scotthoffmann.com](mailto:scott@scotthoffmann.com)
+- linkedin: [@scotthoffmann](https://linkedin.com/in/scotthoffmann)
+- instagram: [@scotthoffmann](https://instagram.com/scotthoffmann)

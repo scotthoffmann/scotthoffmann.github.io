@@ -231,8 +231,8 @@ plugins:
     options:
       message: made with love in nyc - all images © scott hoffmann
       links:
-        LinkedIn: https://linkedin.com/in/scotthoffmann
-        Instagram: https://instagram.com/scotthoffmann
+        linkedin: https://linkedin.com/in/scotthoffmann
+        instagram: https://instagram.com/scotthoffmann
     layout:
       position: footer
       priority: 50

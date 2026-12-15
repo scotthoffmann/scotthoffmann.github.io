@@ -146,7 +146,7 @@ article.gallery p:not(:has(> .image-embed)) {
   font-family: var(--codeFont);
   font-size: 0.8rem;
   line-height: 1.5;
-  color: var(--gray);
+  color: #da702c; // Flexoki orange-400, the dark theme's orange
 }
 
 // The footer has its own line, so the one after the page content is not needed.
