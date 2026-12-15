@@ -116,12 +116,12 @@ footer {
 }
 
 .explorer .explorer-content ul li > a {
-  color: #4385be; // Flexoki blue-400
+  color: #878580; // Flexoki base-500
   opacity: 1;
   transition: color 0.2s ease;
 
   &.active {
-    color: #fffcf0; // Flexoki paper
+    color: #4385be; // Flexoki blue-400
     font-weight: 600;
   }
 
