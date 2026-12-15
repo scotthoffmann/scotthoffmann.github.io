@@ -12,6 +12,10 @@ cssclasses:
   - hero
 ---
 
+## Scott Hoffmann is a creative technologist and photographer based in New York, NY.
+
+---
+
 ![[scott-hoffmann-live-performance_01.webp|A packed outdoor day party with balloons and beach balls over the crowd and a DJ on a covered stage]]
 
 Mall Grab, MoMA PS1 Warm Up, Long Island City

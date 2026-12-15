@@ -232,8 +232,8 @@ article.about li a {
   font-weight: inherit;
 }
 
-// The opening line on About is a full-size heading, not a section label.
-article.about h2[id^="scott-hoffmann"] {
+// The opening line on About and Photo is a full-size heading, not a section label.
+article h2[id^="scott-hoffmann"] {
   margin-top: 0;
   font-family: var(--headerFont);
   font-size: 1.25rem;
@@ -246,4 +246,9 @@ article.about h2[id^="scott-hoffmann"] {
   & .heading-collapse-indicator {
     display: none;
   }
+}
+
+// Photo: a line between the heading and the first photo.
+article.gallery hr {
+  margin: 1.5rem 0 0;
 }
