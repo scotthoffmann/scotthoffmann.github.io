@@ -226,3 +226,8 @@ article ul:has(> li:nth-child(12)) {
 .mobile-no-scroll .heading-collapse-indicator {
   visibility: hidden;
 }
+
+// Contact lines: bold labels, regular-weight links.
+article.about li a {
+  font-weight: inherit;
+}
