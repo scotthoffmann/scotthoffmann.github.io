@@ -100,6 +100,11 @@ footer {
 
   & > ul a {
     color: #4385be; // Flexoki blue-400
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #205ea6; // Flexoki blue-600
+    }
   }
 }
 
