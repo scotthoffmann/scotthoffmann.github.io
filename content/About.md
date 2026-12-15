@@ -1,6 +1,8 @@
 ---
 title: About
 description: Scott Hoffmann is a creative technologist and photographer based in NYC.
+cssclasses:
+  - about
 ---
 
 Scott Hoffmann is a creative technologist and photographer based in New York, NY.

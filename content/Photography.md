@@ -1,5 +1,5 @@
 ---
-title: Photography
+title: Photo
 description: Scott Hoffmann is a creative technologist and photographer based in NYC.
 discipline: Photography
 order: 1

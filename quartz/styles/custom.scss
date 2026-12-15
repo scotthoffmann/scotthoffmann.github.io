@@ -82,7 +82,6 @@ footer {
   border-top: 1px solid var(--lightgray);
   padding-top: 1rem;
   opacity: 1;
-  color: var(--gray);
 
   & > * {
     margin: 0;
@@ -93,8 +92,16 @@ footer {
     display: none;
   }
 
+  & > p {
+    color: #da702c; // Flexoki orange-400
+  }
+
   & > ul {
     margin-left: auto;
+  }
+
+  & > ul a {
+    color: #879a39; // Flexoki green-400
   }
 }
 
@@ -111,8 +118,24 @@ article.home a.internal {
   font-weight: 600;
 }
 
-// The sidebar already names the page, so the photo page only keeps its title for screen readers.
-#quartz-body:has(article.gallery) .article-title {
+// On desktop the page links are always open, so they need no toggle. Phones keep the menu button.
+@media all and (min-width: 801px) {
+  .explorer button.desktop-explorer {
+    display: none;
+  }
+
+  .explorer.collapsed > .explorer-content {
+    height: auto;
+    visibility: visible;
+  }
+}
+
+// The sidebar already names the page, so these pages keep their titles for screen readers only.
+#quartz-body:has(article.about) .breadcrumb-container {
+  display: none;
+}
+
+#quartz-body:has(article.gallery, article.about) .article-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -146,7 +169,7 @@ article.gallery p:not(:has(> .image-embed)) {
   font-family: var(--codeFont);
   font-size: 0.8rem;
   line-height: 1.5;
-  color: #da702c; // Flexoki orange-400, the dark theme's orange
+  color: var(--gray); // Flexoki base-500
 }
 
 // The footer has its own line, so the one after the page content is not needed.
@@ -203,4 +226,9 @@ article ul:has(> li:nth-child(12)) {
   columns: 2;
   column-gap: 2rem;
   padding-left: 1.2rem;
+}
+
+// Keep the heading arrows from showing through the open phone menu.
+.mobile-no-scroll .heading-collapse-indicator {
+  visibility: hidden;
 }
