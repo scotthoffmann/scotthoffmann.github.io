@@ -231,3 +231,19 @@ article ul:has(> li:nth-child(12)) {
 article.about li a {
   font-weight: inherit;
 }
+
+// The opening line on About is a full-size heading, not a section label.
+article.about h2[id^="scott-hoffmann"] {
+  margin-top: 0;
+  font-family: var(--headerFont);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--dark);
+
+  & .heading-collapse-indicator {
+    display: none;
+  }
+}
