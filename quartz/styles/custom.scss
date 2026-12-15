@@ -241,9 +241,20 @@ article ul:has(> li:nth-child(12)) {
   visibility: hidden;
 }
 
-// Contact lines: bold labels, regular-weight links.
+// Contact lines: bold labels, regular-weight links in the same blues as the footer.
 article.about li a {
   font-weight: inherit;
+  color: #4385be; // Flexoki blue-400
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #205ea6; // Flexoki blue-600
+  }
+
+  & .external-icon,
+  & .external-icon > path {
+    fill: currentColor;
+  }
 }
 
 // The opening line on About and Photo is a full-size heading, not a section label.
