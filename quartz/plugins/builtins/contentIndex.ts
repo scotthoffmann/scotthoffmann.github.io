@@ -278,7 +278,6 @@ export function generateRSSFeed(
       <title>${escapeHTML(pageTitle)}</title>
       <link>https://${base}</link>
       <description>${description}</description>
-      <generator>Quartz -- quartz.jzhao.xyz</generator>
       ${items}
     </channel>
   </rss>`
