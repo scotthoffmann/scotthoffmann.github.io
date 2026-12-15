@@ -121,6 +121,17 @@ article.home a.internal {
   font-weight: 600;
 }
 
+.explorer .explorer-content ul li > a {
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover {
+    color: #da702c; // Flexoki orange-400
+    opacity: 1;
+  }
+}
+
 // On desktop the page links are always open, so they need no toggle. Phones keep the menu button.
 @media all and (min-width: 801px) {
   .explorer button.desktop-explorer {
