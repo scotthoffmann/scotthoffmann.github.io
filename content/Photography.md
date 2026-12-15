@@ -1,7 +1,6 @@
 ---
 title: Photography
-description: Club nights, festivals and concerts across New York, shot from the booth, the pit and the crowd.
-summary: Club nights, festivals and concerts across New York, shot from the booth, the pit and the crowd.
+description: Scott Hoffmann is a creative technologist and photographer based in NYC.
 discipline: Photography
 order: 1
 cover: "[[scott-hoffmann-live-performance_06.webp]]"
@@ -12,8 +11,6 @@ cssclasses:
   - gallery
   - hero
 ---
-
-Club nights, festivals and concerts across New York, shot from the booth, the pit and the crowd.
 
 ![[scott-hoffmann-live-performance_01.webp|A packed outdoor day party with balloons and beach balls over the crowd and a DJ on a covered stage]]
 ![[scott-hoffmann-live-performance_02.webp|A DJ in a cap working the decks under green and red light]]

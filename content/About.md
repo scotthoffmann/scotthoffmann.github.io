@@ -1,18 +1,16 @@
 ---
 title: About
-description: Services, selected clients and contact for Scott Hoffmann, creative technologist and photographer in New York.
+description: Scott Hoffmann is a creative technologist and photographer based in NYC.
 ---
 
 Scott Hoffmann is a creative technologist and photographer based in New York, NY.
 
-## Services
+## Core photography services
 
 - Live performance
 - Experiential marketing
-- Editorial and behind the scenes
+- Editorial + BTS
 - Corporate events
-
-See the work in [[Photography]].
 
 ## Selected works
 
@@ -45,4 +43,4 @@ See the work in [[Photography]].
 - Instagram: [scotthoffmann](https://instagram.com/scotthoffmann)
 - LinkedIn: [scotthoffmann](https://linkedin.com/in/scotthoffmann)
 
-Made with love in NYC. All images copyright Scott Hoffmann.
+Made with love in NYC. All images © Scott Hoffmann.

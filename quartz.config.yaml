@@ -15,30 +15,31 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Instrument Sans
-      body: Instrument Sans
-      code: JetBrains Mono
+      header: Atkinson Hyperlegible Next
+      body: Atkinson Hyperlegible Next
+      code: Atkinson Hyperlegible Mono
+    # Flexoki dark (https://stephango.com/flexoki) in both modes, so the site is always dark.
     colors:
       lightMode:
-        light: "#f7f5f0"
-        lightgray: "#d9d5cc"
-        gray: "#8a8478"
-        darkgray: "#3a3732"
-        dark: "#1d1b18"
-        secondary: "#1d1b18"
-        tertiary: "#8a8478"
-        highlight: rgba(138, 132, 120, 0.14)
-        textHighlight: "#bb3e0b33"
+        light: "#100F0F" # bg
+        lightgray: "#343331" # ui-2
+        gray: "#878580" # tx-2
+        darkgray: "#CECDC3" # tx
+        dark: "#CECDC3" # tx
+        secondary: "#CECDC3" # tx
+        tertiary: "#878580" # tx-2
+        highlight: "#282726" # ui
+        textHighlight: "#D0A21555" # yellow-400
       darkMode:
-        light: "#0f0f0e"
-        lightgray: "#2e2c29"
-        gray: "#8a8478"
-        darkgray: "#d9d5cc"
-        dark: "#f7f5f0"
-        secondary: "#f7f5f0"
-        tertiary: "#8a8478"
-        highlight: rgba(138, 132, 120, 0.16)
-        textHighlight: "#bb3e0b55"
+        light: "#100F0F" # bg
+        lightgray: "#343331" # ui-2
+        gray: "#878580" # tx-2
+        darkgray: "#CECDC3" # tx
+        dark: "#CECDC3" # tx
+        secondary: "#CECDC3" # tx
+        tertiary: "#878580" # tx-2
+        highlight: "#282726" # ui
+        textHighlight: "#D0A21555" # yellow-400
   links:
     markdownLinkResolution: shortest
   fonts:
@@ -198,7 +199,7 @@ plugins:
       position: left
       priority: 10
   - source: "@quartz-community/darkmode"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 30

@@ -2,15 +2,15 @@
 
 // Scott Hoffmann: hard edges, hairlines, photo first.
 
+:root {
+  color-scheme: dark;
+}
+
 // Square corners everywhere.
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
-}
-
-body {
-  font-feature-settings: "ss01";
 }
 
 // Labels and navigation furniture in mono.
@@ -93,52 +93,31 @@ footer {
     & > .center,
     & > footer {
       grid-column: 2 / -1;
-      padding-right: 2rem;
+      min-width: 0;
+      margin-right: 2rem;
     }
   }
 }
 
-// Gallery notes: every run of image embeds becomes a grid.
-// One wide frame, then a pair, repeating.
+// Photos: one column, full width, never cropped.
 article.gallery p:has(> .image-embed) {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   margin: 1.5rem 0;
 
   & > br {
     display: none;
   }
+}
 
-  & > .image-embed {
-    display: block;
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-  }
+article .image-embed {
+  display: block;
 
   & img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
-
-  & > .image-embed:nth-of-type(3n + 1) {
-    grid-column: 1 / -1;
-    aspect-ratio: 2.39 / 1; // letterboxed lead frame
-  }
-
-  // A lone last photo fills its row instead of leaving a gap.
-  & > .image-embed:nth-of-type(3n + 2):last-of-type {
-    grid-column: 1 / -1;
-    aspect-ratio: 2.39 / 1;
-  }
-}
-
-// Home: one letterboxed lead frame, then the work cards.
-article.home p:has(> .image-embed) img {
-  width: 100%;
-  aspect-ratio: 2.39 / 1;
-  object-fit: cover;
 }
 
 article.home .el-p:has(.image-embed) + .el-p p {
@@ -166,16 +145,6 @@ article.home .el-p:has(.image-embed) + .el-p p {
 
 .bases-card-value {
   color: var(--darkgray);
-}
-
-@media all and (max-width: 800px) {
-  article.gallery p:has(> .image-embed) {
-    grid-template-columns: 1fr;
-    & > .image-embed,
-    & > .image-embed:nth-of-type(3n + 1) {
-      aspect-ratio: auto;
-    }
-  }
 }
 
 .bases-cards {
