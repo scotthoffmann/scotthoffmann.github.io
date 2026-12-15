@@ -134,7 +134,7 @@ article.home a.internal {
 }
 
 // The sidebar already names the page, so these pages keep their titles for screen readers only.
-#quartz-body:has(article.gallery, article.about) .article-title {
+#quartz-body:has(article.home, article.gallery, article.about) .article-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -188,7 +188,6 @@ article .image-embed {
 article.home .el-p:has(.image-embed) + .el-p p {
   font-size: 1.35rem;
   letter-spacing: -0.01em;
-  max-width: 34ch;
   margin: 1.5rem 0 0;
 }
 
