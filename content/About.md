@@ -1,5 +1,7 @@
 ---
 title: About
+aliases:
+  - index
 description: Scott Hoffmann is a creative technologist and photographer based in NYC.
 cssclasses:
   - about

@@ -143,7 +143,7 @@ footer {
 }
 
 // The sidebar already names the page, so these pages keep their titles for screen readers only.
-#quartz-body:has(article.home, article.gallery, article.about) .article-title {
+#quartz-body:has(article.gallery, article.about) .article-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -154,7 +154,7 @@ footer {
 
 // Pages use the full width: drop the right column on desktop.
 @media all and (min-width: 1200px) {
-  #quartz-body:has(article.home, article.gallery, article.about) {
+  #quartz-body:has(article.gallery, article.about) {
     & > .right.sidebar {
       display: none;
     }
