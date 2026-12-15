@@ -115,19 +115,18 @@ footer {
   text-transform: uppercase;
 }
 
-.explorer .explorer-content ul li > a.active {
-  color: #4385be; // Flexoki blue-400, same as the favicon
-  font-weight: 600;
-}
-
 .explorer .explorer-content ul li > a {
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+  color: #4385be; // Flexoki blue-400
+  opacity: 1;
+  transition: color 0.2s ease;
+
+  &.active {
+    color: #fffcf0; // Flexoki paper
+    font-weight: 600;
+  }
 
   &:hover {
-    color: #da702c; // Flexoki orange-400
-    opacity: 1;
+    color: #205ea6; // Flexoki blue-600
   }
 }
 
