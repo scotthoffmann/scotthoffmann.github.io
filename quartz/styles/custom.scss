@@ -54,9 +54,7 @@ article {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--gray);
-    border-top: 1px solid var(--lightgray);
-    padding-top: 0.9rem;
-    margin-top: 2.5rem;
+    margin-top: 2rem;
   }
 
   & a.internal {
@@ -131,10 +129,6 @@ article.home a.internal {
 }
 
 // The sidebar already names the page, so these pages keep their titles for screen readers only.
-#quartz-body:has(article.about) .breadcrumb-container {
-  display: none;
-}
-
 #quartz-body:has(article.gallery, article.about) .article-title {
   position: absolute;
   width: 1px;
