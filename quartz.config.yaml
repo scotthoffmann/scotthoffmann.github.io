@@ -79,8 +79,8 @@ plugins:
       parseBlockReferences: true
       enableYouTubeEmbed: true
       enableVideoEmbed: true
-      foldHeadings: true
-      foldLists: true
+      foldHeadings: false
+      foldLists: false
     order: 40
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true

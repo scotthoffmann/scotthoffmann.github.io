@@ -235,11 +235,6 @@ article ul:has(> li:nth-child(12)) {
   padding-left: 1.2rem;
 }
 
-// Keep the heading arrows from showing through the open phone menu.
-.mobile-no-scroll .heading-collapse-indicator {
-  visibility: hidden;
-}
-
 // Contact lines: bold labels, regular-weight links in the same blues as the footer.
 article.about li a {
   font-weight: inherit;
@@ -266,10 +261,6 @@ article h2[id^="scott-hoffmann"] {
   text-transform: none;
   letter-spacing: normal;
   color: var(--dark);
-
-  & .heading-collapse-indicator {
-    display: none;
-  }
 }
 
 // Photo: a line between the heading and the first photo.
