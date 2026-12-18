@@ -1,0 +1,38 @@
+{
+  "name": "tagline",
+  "version": "1.0.0",
+  "description": "One line of text under the site name",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./components": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./index.js",
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "tagline",
+    "displayName": "Tagline",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "components": {
+      "Tagline": {
+        "displayName": "Tagline",
+        "defaultPosition": "left",
+        "defaultPriority": 15
+      }
+    },
+    "optionSchema": {
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

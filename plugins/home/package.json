@@ -1,0 +1,22 @@
+{
+  "name": "home",
+  "version": "1.0.0",
+  "description": "Sends the bare domain to a page, under the site's own name",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./index.js",
+  "quartz": {
+    "name": "home",
+    "displayName": "Home",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.2.0",
+    "dependencies": [],
+    "defaultOrder": 90,
+    "defaultEnabled": true
+  }
+}

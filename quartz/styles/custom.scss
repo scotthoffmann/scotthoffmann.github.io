@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: dark;
+  --edge: 1px solid #575653; // Flexoki base-700, between the areas of the page
 }
 
 // Square corners everywhere.
@@ -32,11 +33,41 @@ footer,
 }
 
 .page-title {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   & a {
-    color: var(--dark);
+    font-weight: 700;
+    color: var(--light);
+  }
+}
+
+// The line under the site name. On phones it takes its own row below the menu button and name.
+.tagline {
+  margin: 0;
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #575653; // Flexoki base-700
+}
+
+// Name and tagline are dark on light, the reverse of the rest of the page. On phones that is the
+// whole header. The menu opens on a dark panel, so its button is only dark while closed.
+@media all and (max-width: 800px) {
+  .page > #quartz-body .sidebar.left {
+    flex-wrap: wrap;
+    background: var(--dark);
+
+    & .explorer.collapsed .mobile-explorer svg {
+      stroke: var(--light);
+    }
+
+    & > .tagline {
+      order: 1;
+      flex: 1 0 100%;
+      margin: 0.75rem 0;
+    }
   }
 }
 
@@ -71,7 +102,7 @@ article {
   }
 }
 
-// Closing line on the left, social links on the right.
+// Closing line on the left, links on the right. All on one line where they fit.
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -91,15 +122,24 @@ footer {
 
   & > ul {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 1.25rem;
     list-style: none;
     margin-left: auto;
     padding: 0;
   }
 
   & > ul a {
+    white-space: nowrap;
     color: #4385be; // Flexoki blue-400
     transition: color 0.2s ease;
+
+    // The empty text after the slash keeps screen readers from reading the arrow out.
+    // U+FE0E asks phones for the plain arrow, not the emoji.
+    &::after {
+      content: " ↗\fe0e" / "";
+    }
 
     &:hover {
       color: #205ea6; // Flexoki blue-600
@@ -151,33 +191,440 @@ footer {
   clip-path: inset(50%);
 }
 
-// Pages use the full width: drop the right column on desktop.
-@media all and (min-width: 1200px) {
-  #quartz-body:has(article.gallery, article.about) {
-    & > .right.sidebar {
-      display: none;
+// The sidebar, the main column and the footer are separate areas, each edged with a hairline.
+// The width is capped so a whole photo and its caption fit on screen.
+#quartz-body:has(article.gallery, article.about) {
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  grid-template-areas: "side" "main" "foot";
+  gap: 0;
+  min-height: 100vh;
+  padding: 0;
+
+  & > .right.sidebar,
+  & .page-footer {
+    display: none;
+  }
+
+  & > .left.sidebar {
+    grid-area: side;
+    padding: 1rem;
+    border-bottom: var(--edge);
+  }
+
+  & > .center {
+    grid-area: main;
+    min-width: 0;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+
+  & .page-header {
+    margin: 0;
+  }
+
+  & > footer {
+    grid-area: foot;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    border-top: var(--edge);
+  }
+
+  @media all and (min-width: 801px) {
+    grid-template: 1fr auto / 20rem minmax(0, 1fr);
+    grid-template-areas: "side main" "side foot";
+
+    & > .left.sidebar {
+      padding: 2rem;
+      border-right: var(--edge);
+      border-bottom: 0;
     }
+
+    // The name and tagline share one light block across the top of the sidebar. The name's
+    // bottom padding fills the sidebar's 1.2rem gap, and 2px more so that rounding leaves no seam.
+    & .page-title {
+      margin: -2rem -2rem -2px;
+      padding: 2rem 2rem calc(1.2rem + 2px);
+      background: var(--dark);
+    }
+
+    & .tagline {
+      margin: -1.2rem -2rem 0;
+      padding: 0 2rem 1.75rem;
+      background: var(--dark);
+    }
+
+    // In a short window the artist list scrolls; the page links keep their full height.
+    & .page-title,
+    & .tagline,
+    & .explorer {
+      flex: none;
+    }
+
+    // Up to 56rem of content; the lines still reach the edge of the screen.
+    & > .center {
+      padding: 2rem max(2rem, 100% - 58rem) 2rem 2rem;
+    }
+
+    // Stays at the bottom of the window while the page scrolls under it. On phones it
+    // ends the page instead, since the header already takes up part of a small screen.
+    & > footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      padding: 1rem max(2rem, 100% - 58rem) 1rem 2rem;
+      background: var(--light);
+    }
+  }
+
+  // Wide screens have room beside the main column, so it gets a right edge too.
+  @media all and (min-width: 1440px) {
+    grid-template-columns: 20rem minmax(0, 60rem);
+
     & > .center,
     & > footer {
-      grid-column: 2 / -1;
-      min-width: 0;
-      margin-left: 0;
-      margin-right: 2rem;
+      border-right: var(--edge);
     }
   }
 }
 
-// Photos: one column, full width, never cropped.
-article.gallery p:has(> .image-embed) {
-  margin: 2.5rem 0 0;
+// Keeps whatever the page scrolls to clear of the footer.
+@media all and (min-width: 801px) {
+  html:has(article.gallery, article.about) {
+    scroll-padding-bottom: 6rem;
+  }
 }
 
-article.gallery p:not(:has(> .image-embed)) {
-  margin: 0.6rem 0 0;
+// Past the page's full width, its left edge no longer meets the screen's.
+@media all and (min-width: 1501px) {
+  .page:has(article.gallery, article.about) {
+    border-inline: var(--edge);
+  }
+}
+
+// Photos: the first at full width, then two side by side on desktop. Phones get one
+// column. Never cropped.
+.photos {
+  display: grid;
+  gap: 2.5rem 1rem;
+
+  @media all and (min-width: 801px) {
+    grid-template-columns: 1fr 1fr;
+
+    & .photo-large {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.photo {
+  margin: 0;
+
+  &.will-fade {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  &.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Pointing at an artist in the sidebar gently dims everyone else's photos. The short delay keeps
+// the page still while the pointer only passes over the list.
+.photos .photo:not(.will-fade) {
+  transition: opacity 0.5s ease;
+}
+
+.photos.is-picking .photo:not(.is-picked) {
+  opacity: 0.6;
+  transition: opacity 0.5s ease 0.1s;
+
+  &.will-fade:not(.is-shown) {
+    opacity: 0;
+  }
+}
+
+// The artists and venues in the sidebar of the photo page, each a section with a line above it.
+// They scroll together in a short window. Phones have no sidebar, so no lists.
+.featured {
+  min-height: 0;
+  margin: 0 -2rem -2rem;
+  overflow-y: auto;
+
+  @media all and (max-width: 800px) {
+    display: none;
+  }
+
+  & section {
+    padding: 1.25rem 2rem;
+    border-top: var(--edge);
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--gray);
+  }
+
+  & h2 {
+    margin: 0 0 0.6rem;
+    font: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: inherit;
+  }
+
+  & li {
+    margin: 0;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  & button {
+    display: block;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &.is-active {
+      color: var(--dark);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #4385be; // Flexoki blue-400
+    }
+  }
+}
+
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--highlight); // shows while a photo loads
+  cursor: zoom-in;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #4385be; // Flexoki blue-400
+    outline-offset: 3px;
+  }
+}
+
+// Captions: the artist in off-white, the venue and location in gray.
+.photo,
+.viewer {
+  & figcaption {
+    margin: 0.6rem 0 0;
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+}
+
+.photo-artist,
+.photo-place {
+  display: block;
+}
+
+.photo-artist {
+  color: var(--dark);
+}
+
+.photo-place {
+  color: var(--gray); // Flexoki base-500
+}
+
+// About: the text beside a column of three random photos. On narrow screens the photos follow the
+// text.
+.photo-column {
+  display: grid;
+  gap: 0.5rem;
+
+  @media all and (max-width: 999px) {
+    margin-top: 2.5rem;
+  }
+
+  & .photo-frame {
+    aspect-ratio: 3 / 2;
+    background: var(--highlight);
+  }
+}
+
+// No space above the first heading.
+.about-columns > :first-child > :first-child:is(h2),
+.about-columns > :first-child > :first-child > h2 {
+  margin-top: 0;
+}
+
+@media all and (min-width: 1000px) {
+  #quartz-body:has(article.about) > .center {
+    padding-inline: 0;
+  }
+
+  // The text floats halfway down the photos, with equal space on either side of both.
+  .about-columns {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  // As large as the height of the screen allows, so that all three fit without scrolling.
+  .photo-column {
+    flex: none;
+    width: clamp(18rem, (100vh - 9rem) / 2, 28rem);
+  }
+}
+
+// Full-screen viewer.
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--dark);
+  background: var(--light);
+
+  &::backdrop {
+    background: var(--light);
+  }
+
+  & button {
+    position: absolute;
+    display: flex;
+    padding: 0.75rem;
+    border: 0;
+    color: var(--gray);
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--dark);
+    }
+
+    &:disabled {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #4385be; // Flexoki blue-400
+    }
+  }
+
+  & .viewer-close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  & .viewer-prev,
+  & .viewer-next {
+    top: 50%;
+    transform: translateY(-50%);
+
+    // Phones swipe instead.
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  & .viewer-prev {
+    left: 0.5rem;
+  }
+
+  & .viewer-next {
+    right: 0.5rem;
+  }
+}
+
+.viewer-count {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
   font-family: var(--codeFont);
   font-size: 0.8rem;
   line-height: 1.5;
-  color: var(--gray); // Flexoki base-500
+  color: var(--gray);
+}
+
+.viewer-strip {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+
+  & figure {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3.5rem 0 1.5rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+
+    @media all and (min-width: 801px) {
+      padding: 3.5rem 4rem 1.5rem;
+    }
+  }
+
+  // As large as fits, at the photo's own shape, with the caption lined up below it.
+  & img,
+  & figcaption {
+    width: min(100%, (100dvh - 9rem) * 1.5);
+  }
+
+  & img {
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    background: var(--highlight);
+  }
+
+  & figcaption {
+    box-sizing: border-box;
+
+    @media all and (max-width: 800px) {
+      padding: 0 1rem;
+    }
+  }
 }
 
 // The footer has its own line, so the one after the page content is not needed.
@@ -229,37 +676,20 @@ article ul:has(> li:nth-child(12)) {
   padding-left: 1.2rem;
 }
 
-// Contact lines: bold labels, regular-weight links in the same blues as the footer.
-article.about li a {
-  font-weight: inherit;
-  color: #4385be; // Flexoki blue-400
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #205ea6; // Flexoki blue-600
+// About: white headings, and arrows for bullets.
+article.about {
+  & h2 {
+    font-weight: 600;
+    color: #fff;
   }
 
-  & .external-icon,
-  & .external-icon > path {
-    fill: currentColor;
+  & ul {
+    list-style-type: "→ ";
   }
-}
 
-// The opening line on each page is a full-size heading, not a section label.
-article h2[id^="scott-hoffmann"] {
-  margin-top: 0;
-  font-family: var(--headerFont);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-transform: none;
-  letter-spacing: normal;
-  color: var(--dark);
-}
-
-// The line under the opening heading.
-article hr {
-  margin: 1.5rem 0 0;
+  & li::marker {
+    font-family: var(--codeFont);
+  }
 }
 
 // No link icon on headings. Hidden here because Quartz's linkHeadings setting

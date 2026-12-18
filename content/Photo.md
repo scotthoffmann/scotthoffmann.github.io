@@ -2,7 +2,7 @@
 title: Photo
 aliases:
   - photography
-description: Scott Hoffmann is a creative technologist and photographer based in NYC.
+description: Live performance photos by Scott Hoffmann, shot at New York venues including MoMA PS1, Elsewhere, The Brooklyn Mirage and Avant Gardner.
 discipline: Photography
 order: 1
 cover: "[[scott-hoffmann-live-performance_06.webp]]"
@@ -12,10 +12,6 @@ tags:
 cssclasses:
   - gallery
   - hero
----
-
-## Scott Hoffmann is a creative technologist and photographer based in New York, NY.
-
 ---
 
 ![[scott-hoffmann-live-performance_01.webp|A packed outdoor day party with balloons and beach balls over the crowd and a DJ on a covered stage]]
@@ -41,6 +37,10 @@ esta. (Soulection) / Schimanski / Brooklyn, NY
 ![[scott-hoffmann-live-performance_06.webp|The view from behind the DJ booth across a full dance floor lit by pink spotlights]]
 
 DJ Sliink / Schimanski / Brooklyn, NY
+
+![[scott-hoffmann-live-performance_07.webp|A smiling woman in a white track jacket against a bright wall]]
+
+Paley Jean / Half Moon / Brooklyn, NY
 
 ![[scott-hoffmann-live-performance_08.webp|Profile of a DJ mixing in warm red and green light]]
 
@@ -73,4 +73,3 @@ AceMo / H0L0 / Ridgewood, NY
 ![[scott-hoffmann-live-performance_15.webp|A singer mid-performance on stage with her hair flying]]
 
 Justine Skye / Elsewhere (The Hall) / Brooklyn, NY
-
