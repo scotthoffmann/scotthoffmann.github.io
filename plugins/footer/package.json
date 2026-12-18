@@ -35,6 +35,9 @@
       },
       "message": {
         "type": "string"
+      },
+      "email": {
+        "type": "string"
       }
     }
   }

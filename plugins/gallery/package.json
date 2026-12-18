@@ -1,0 +1,25 @@
+{
+  "name": "gallery",
+  "version": "1.0.0",
+  "description": "Photo layout, captions, resized images and full-screen viewer",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./index.js",
+  "quartz": {
+    "name": "gallery",
+    "displayName": "Gallery",
+    "category": [
+      "transformer",
+      "emitter"
+    ],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.2.0",
+    "dependencies": [],
+    "defaultOrder": 90,
+    "defaultEnabled": true
+  }
+}
